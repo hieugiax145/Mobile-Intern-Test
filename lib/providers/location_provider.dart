@@ -23,18 +23,20 @@ class LocationProvider extends ChangeNotifier {
   //1 second debounce
   Timer? _debounce;
   CancelToken? _cancelToken;
-  static const _debounceS = 1;
+  static const _debounceS = 1000;
 
   onSearchChange(String key) {
     _debounce?.cancel();
     if (key.trim().isEmpty) {
+      _cancelToken?.cancel('cleared/too short');
+      _cancelToken=null;
       isLoading = false;
       locations.clear();
       return;
     }
     isLoading = true;
-    _debounce = Timer(Duration(seconds: _debounceS), () {
-      fetchLocation(key);
+    _debounce = Timer(Duration(milliseconds: _debounceS), () {
+      fetchLocation(key.trim());
     });
   }
 
@@ -60,6 +62,6 @@ class LocationProvider extends ChangeNotifier {
               ..addAll(data);
           }
         })
-        .whenComplete(() => isLoading = false);
+        .whenComplete(()=>isLoading = false);
   }
 }

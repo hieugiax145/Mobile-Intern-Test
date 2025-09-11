@@ -32,17 +32,26 @@ class LocationTile extends StatelessWidget {
   Widget highlightText(String text, String query) {
     if (query.trim().isEmpty) return Text(text);
 
-    final plainText = removeDiacritics(text.toLowerCase());
-    final plainQuery = removeDiacritics(query.toLowerCase());
+    final plainText = removeDiacritics(text.toLowerCase().trim());
+    final plainQuery = removeDiacritics(query.toLowerCase().trim());
     final index = plainText.indexOf(plainQuery);
 
-    if (index < 0) return Text(text, style: TextStyle(color: Colors.grey.shade500));
+    if (index < 0) {
+      return RichText(
+        maxLines: 2,
+        overflow: TextOverflow.ellipsis,
+        text: TextSpan(
+          text: text,
+          style: TextStyle(color: Colors.grey.shade500, fontSize: 14),
+        ),
+      );
+    }
 
     return RichText(
       maxLines: 2,
       overflow: TextOverflow.ellipsis,
       text: TextSpan(
-        style: TextStyle(color: Colors.grey.shade500),
+        style: TextStyle(color: Colors.grey.shade500, fontSize: 14),
         children: [
           TextSpan(text: text.substring(0, index)),
           TextSpan(

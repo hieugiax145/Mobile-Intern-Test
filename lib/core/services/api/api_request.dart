@@ -11,7 +11,7 @@ class ApiRequest {
 
   static final key = "THiM6vrKUv3mMRIeHnCzIXobDPx8k3jGYftDMY8r6Qc";
 
-  static Future<ApiResponse> getLocation(String keyword, {CancelToken? cancelToken}) async {
-    return ApiClient.instance.request(url: "$url&q=$keyword&apiKey=$key", cancelToken: cancelToken);
+  static Future<ApiResponse> getLocation(String keyword, {CancelToken? cancelToken,int? limit=10}) async {
+    return ApiClient.instance.request(url: "$url&q=$keyword&apiKey=$key&limit=$limit", cancelToken: cancelToken);
   }
 }
